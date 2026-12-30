@@ -19,9 +19,9 @@
 
 ## 🎬 Así se ve
 
-<img src="docs/readme/demo.gif" alt="Simulación de /revisar-ofertas: Fischer lee tres ofertas, Alfil las califica, Caballo adapta el CV, Torre lo verifica, Dama anota el sueldo y Peón las brechas" width="100%">
+<img src="docs/readme/demo.gif" alt="Simulación en tres partes: revisar ofertas, salud de los agentes y evaluación con notas por agente; al final, las cifras reales" width="100%">
 
-<sub>Simulación con ofertas y empresas ficticias: muestra el orden real del comando <code>/revisar-ofertas</code>, sin datos de ofertas reales.</sub>
+<sub>Las tres primeras pantallas son una simulación con datos ficticios que sigue el orden real de <code>/revisar-ofertas</code>, <code>salud.py</code> y <code>/evals</code>. La última muestra las cifras reales al 29 de diciembre de 2026.</sub>
 
 ## 🎯 El problema
 
