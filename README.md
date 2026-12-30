@@ -13,9 +13,15 @@
 <img src="https://img.shields.io/badge/WSL-7DCFFF?style=flat-square&logo=linux&logoColor=1A1B26" alt="WSL">
 </p>
 
-<a href="https://jefferdaniel-dev.github.io/cv-con-agentes/tablero/">📊 Ver el tablero</a> · <a href="#-el-problema">🎯 El problema</a> · <a href="#-qué-hace">✨ Qué hace</a> · <a href="#️-cómo-funciona">⚙️ Cómo funciona</a> · <a href="#-pruebas">🧪 Pruebas</a> · <a href="#-retos-con-la-ia">🤖 Retos con la IA</a> · <a href="#-pendientes">✅ Pendientes</a> · <a href="#-documentación">📚 Documentación</a>
+<a href="https://jefferdaniel-dev.github.io/cv-con-agentes/tablero/">📊 Ver el tablero</a> · <a href="#-así-se-ve">🎬 Así se ve</a> · <a href="#-el-problema">🎯 El problema</a> · <a href="#-qué-hace">✨ Qué hace</a> · <a href="#️-cómo-funciona">⚙️ Cómo funciona</a> · <a href="#-pruebas">🧪 Pruebas</a> · <a href="#-retos-con-la-ia">🤖 Retos con la IA</a> · <a href="#-pendientes">✅ Pendientes</a> · <a href="#-documentación">📚 Documentación</a>
 
 </div>
+
+## 🎬 Así se ve
+
+<img src="docs/readme/demo.gif" alt="Simulación de /revisar-ofertas: Fischer lee tres ofertas, Alfil las califica, Caballo adapta el CV, Torre lo verifica, Dama anota el sueldo y Peón las brechas" width="100%">
+
+<sub>Simulación con ofertas y empresas ficticias: muestra el orden real del comando <code>/revisar-ofertas</code>, sin datos de ofertas reales.</sub>
 
 ## 🎯 El problema
 
@@ -92,7 +98,7 @@ cv-con-agentes/
 │   ├── como-se-armo.md    # línea de tiempo
 │   ├── retos-con-ia.md    # mi rol y los retos
 │   ├── tablero/           # tablero interactivo con filtros (una sola página, sin librerías)
-│   └── readme/            # portada
+│   └── readme/            # portada y GIF de la simulación
 └── ejemplos/              # un caso inventado de punta a punta
 ```
 
