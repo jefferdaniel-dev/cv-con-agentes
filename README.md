@@ -57,19 +57,27 @@ El sistema real vive en un repositorio privado, porque tiene mi hoja de vida, la
 Fischer es la sesión principal de Claude Code: reparte el trabajo y no acepta lo que entregan las piezas sin revisarlo. La decisión de postular siempre es mía.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#24283b','primaryTextColor':'#c0caf5','primaryBorderColor':'#7aa2f7','lineColor':'#7dcfff','fontFamily':'Segoe UI, Helvetica, Arial'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#24283b','primaryTextColor':'#c0caf5','primaryBorderColor':'#7aa2f7','lineColor':'#7dcfff','fontFamily':'Segoe UI, Helvetica, Arial'},'flowchart':{'curve':'step'}}}%%
 flowchart LR
-    A[📨 Oferta<br>correo, LinkedIn o portal] --> F{👑 Fischer}
+    A[📨 Oferta<br>correo, LinkedIn o portal] -->|una pegada| C1["/oferta"]
+    A -->|las nuevas del día| C2["/revisar-ofertas"]
+    C1 & C2 --> F{👑 Fischer}
     F --> AL[♗ Alfil<br>% de ajuste]
-    AL -->|siempre| PE[♙ Peón<br>brechas]
-    AL -->|ajuste alto| CA[♘ Caballo<br>CV adaptado]
+    AL -->|siempre| PE[♙ Peón<br>brechas<br>⚙ Top 10 de brechas]
+    AL -->|ajuste alto| CA[♘ Caballo<br>CV adaptado<br>⚙ chequeo del CV]
     AL -->|ajuste alto| DA[♕ Dama<br>sueldo]
     AL -->|zona dudosa| Q[🙋 Me pregunta]
     AL -->|bajo| X[⛔ Se descarta]
-    CA --> TO[♖ Torre<br>verificación]
+    CA --> TO[♖ Torre<br>verificación<br>⚙ chequeo del CV]
     TO -->|falla| CA
-    TO -->|pasa| R[📄 PDF listo<br>yo decido]
-    R -.con mi permiso.-> KA[🧾 Karpov<br>auditoría]
+    TO -->|pasa| R[📄 PDF listo]
+    R --> C3["/postular<br>yo decido y envío"]
+    C3 --> REG[(🗂️ Registro de ofertas)]
+    F -.->|al cerrar| SAL[🩺 Salud de los agentes]
+    REG -.->|cada cierto número de envíos| C4["/auditar"]
+    C4 --> KA[🧾 Karpov<br>auditoría]
+    KA -.->|lo que encuentra| C5["/evals<br>casos congelados"]
+    REG -.->|solo totales, con mi sí| T[🌐 Tablero]
 ```
 
 | Agente | Rol | Modelo | Permisos |
