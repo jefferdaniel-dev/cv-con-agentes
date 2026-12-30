@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/WSL-7DCFFF?style=flat-square&logo=linux&logoColor=1A1B26" alt="WSL">
 </p>
 
-<a href="#-el-problema">🎯 El problema</a> · <a href="#-qué-hace">✨ Qué hace</a> · <a href="#️-cómo-funciona">⚙️ Cómo funciona</a> · <a href="#-pruebas">🧪 Pruebas</a> · <a href="#-retos-con-la-ia">🤖 Retos con la IA</a> · <a href="#-pendientes">✅ Pendientes</a> · <a href="#-documentación">📚 Documentación</a>
+<a href="docs/tablero/index.html">📊 Ver el tablero</a> · <a href="#-el-problema">🎯 El problema</a> · <a href="#-qué-hace">✨ Qué hace</a> · <a href="#️-cómo-funciona">⚙️ Cómo funciona</a> · <a href="#-pruebas">🧪 Pruebas</a> · <a href="#-retos-con-la-ia">🤖 Retos con la IA</a> · <a href="#-pendientes">✅ Pendientes</a> · <a href="#-documentación">📚 Documentación</a>
 
 </div>
 
@@ -91,6 +91,7 @@ cv-con-agentes/
 │   ├── mercado.md         # mapa de habilidades: perfiles de cargo con machine learning
 │   ├── como-se-armo.md    # línea de tiempo
 │   ├── retos-con-ia.md    # mi rol y los retos
+│   ├── tablero/           # tablero interactivo con filtros (una sola página, sin librerías)
 │   └── readme/            # portada
 └── ejemplos/              # un caso inventado de punta a punta
 ```
@@ -116,7 +117,7 @@ La mitad del sistema no hace CV: mide a los agentes que los hacen.
 
 ### Lo que lleva hasta hoy
 
-Al 29 de diciembre de 2026: **2.999 ofertas revisadas**, 477 calificadas por Alfil, **81 CV adaptados** y **94 errores de los agentes registrados con su corrección**. El detalle, con gráficos, está en [docs/estadisticas.md](docs/estadisticas.md) y el ciclo completo en [docs/como-se-evaluan.md](docs/como-se-evaluan.md).
+Al 29 de diciembre de 2026: **2.999 ofertas revisadas**, 477 calificadas por Alfil, **81 CV adaptados** y **94 errores de los agentes registrados con su corrección**. El detalle, con gráficos, está en [docs/estadisticas.md](docs/estadisticas.md) y en el [tablero interactivo](docs/tablero/index.html), con filtros por plataforma y por perfil y el ciclo completo en [docs/como-se-evaluan.md](docs/como-se-evaluan.md).
 
 ## 🤖 Retos con la IA
 
@@ -148,6 +149,7 @@ Diseñé el sistema y dirigí a la IA: definí los roles, las reglas, los permis
 | [docs/arquitectura.md](docs/arquitectura.md) | Los 8 agentes, sus modelos y permisos, y las decisiones de diseño |
 | [docs/como-se-evaluan.md](docs/como-se-evaluan.md) | El ciclo de calidad: pruebas, notas, evals, auditor y reglas de mejora |
 | [docs/estadisticas.md](docs/estadisticas.md) | Ofertas por semana, embudo, errores por agente y notas por batería |
+| [docs/tablero/](docs/tablero/index.html) | Tablero interactivo: ofertas, embudo, perfiles, brechas y calidad de los agentes, con filtros |
 | [docs/mercado.md](docs/mercado.md) | Perfiles de cargo encontrados con machine learning y qué me falta para cada uno |
 | [docs/como-se-armo.md](docs/como-se-armo.md) | Línea de tiempo del sistema |
 | [docs/retos-con-ia.md](docs/retos-con-ia.md) | Mi rol y los 8 retos de construir con agentes |
