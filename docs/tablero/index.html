@@ -10,16 +10,27 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}
 a{color:var(--cyan)}main{max-width:1180px;margin:0 auto;padding:24px 18px 48px}
 header h1{margin:4px 0 2px;font-size:26px}header p{margin:0;color:var(--fg2)}.volver{font-size:14px}
-.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
-select{background:var(--panel);color:var(--fg);border:1px solid var(--muted);border-radius:8px;padding:6px 10px;font:inherit}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+select,input{background:var(--panel);color:var(--fg);border:1px solid var(--muted);border-radius:8px;padding:6px 10px;font:inherit;max-width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--fg2);font:inherit;font-weight:600;padding:8px 6px 10px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--blue)}
+.panel[hidden]{display:none}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kpi b{display:block;font-size:28px;color:var(--blue)}.kpi span{color:var(--fg2);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-.card h2{font-size:16px;margin:0 0 2px}.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.card h2{font-size:16px;margin:0 0 2px}.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.chip{display:inline-block;font-size:11.5px;color:var(--fg2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:0 0 8px}
+.chip.fijo{color:var(--yellow)}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--fg2);font-size:12px}
 .leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--fg2)}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lista{margin:0;padding:0;list-style:none}.lista li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.lista li:last-child{border:0}
+.ok{color:var(--green)}.pend{color:var(--yellow)}
+.tabla{overflow:auto;max-height:520px}.tabla td:first-child{white-space:nowrap}.tabla table{border-collapse:collapse;width:100%;font-size:13px}.tabla th,.tabla td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tabla th{color:var(--fg2);position:sticky;top:0;background:var(--panel)}
+.ancho{grid-column:1/-1}
 footer{margin-top:22px;color:var(--muted);font-size:12.5px}
+@media (max-width:520px){main{padding:16px 12px 40px}header h1{font-size:22px}.kpi b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -27,70 +38,157 @@ footer{margin-top:22px;color:var(--muted);font-size:12.5px}
 <header>
 <a class="volver" href="https://portafolio-jaque.vercel.app">← Volver al portafolio</a>
 <h1>Tablero de mi equipo de agentes</h1>
-<p>Cifras reales del sistema que revisa ofertas de empleo y adapta mi CV, con corte al <span id="corte"></span>. Solo totales: sin nombres de empresas ni datos personales.</p>
+<p id="intro">Cifras reales del sistema que revisa ofertas de empleo y adapta mi CV, con corte al <span id="corte"></span>.</p>
 </header>
 <div class="filtros">
 <label>Plataforma <select id="fPlat"></select></label>
 <label>Perfil del mercado <select id="fPerfil"></select></label>
 </div>
-<section class="kpis" id="kpis"></section>
-<section class="grid">
-<div class="card"><h2>Ofertas revisadas por semana</h2><p class="sub" id="subSem"></p><div id="gSem"></div></div>
-<div class="card"><h2>De la oferta a la entrevista</h2><p class="sub" id="subEmb"></p><div id="gEmb"></div></div>
-<div class="card"><h2>Qué pide el perfil y qué tengo</h2><p class="sub" id="subPerf"></p><div id="gPerf"></div>
+<nav class="tabs" role="tablist">
+<button role="tab" id="t-ofertas" aria-controls="p-ofertas" aria-selected="true">Ofertas y mercado</button>
+<button role="tab" id="t-calidad" aria-controls="p-calidad" aria-selected="false">Calidad de los agentes</button>
+<button role="tab" id="t-detalle" aria-controls="p-detalle" aria-selected="false" hidden>Detalle</button>
+</nav>
+
+<section class="panel" id="p-ofertas" role="tabpanel" aria-labelledby="t-ofertas">
+<div class="kpis" id="kpisOfertas"></div>
+<div class="grid">
+<div class="card"><h2>Ofertas revisadas por semana</h2><p class="sub" id="subSem"></p><span class="chip" data-f="plat"></span><div id="gSem"></div></div>
+<div class="card"><h2>De la oferta a la entrevista</h2><p class="sub" id="subEmb"></p><span class="chip" data-f="plat"></span><div id="gEmb"></div></div>
+<div class="card"><h2>Qué pide el perfil y qué tengo</h2><p class="sub" id="subPerf"></p><span class="chip" data-f="perfil"></span><div id="gPerf"></div>
 <div class="leyenda"><span><i style="background:var(--green)"></i>Lo tengo</span><span><i style="background:var(--yellow)"></i>Parcial</span><span><i style="background:var(--red)"></i>Me falta</span></div></div>
-<div class="card"><h2>Perfiles de cargo del mercado</h2><p class="sub">Ofertas agrupadas por habilidades con k-means (252 ofertas)</p><div id="gPerfiles"></div></div>
-<div class="card"><h2>Top 10 de lo que me falta aprender</h2><p class="sub">% de prioridad según 375 ofertas analizadas</p><div id="gTop"></div></div>
-<div class="card"><h2>Nota de los agentes por batería</h2><p class="sub">De 1 a 10; un dato inventado limita la nota a 5</p><div id="gNotas"></div>
-<div class="leyenda"><span><i style="background:var(--blue)"></i>Alfil (califica)</span><span><i style="background:var(--red)"></i>Torre (verifica)</span></div></div>
-<div class="card"><h2>Errores de los agentes por pieza</h2><p class="sub">94 registrados con su corrección</p><div id="gErr"></div></div>
-<div class="card"><h2>Errores por gravedad</h2><p class="sub">Grave: llegó al PDF · Medio: lo atrapó la verificación · Leve: estilo</p><div id="gGrav"></div></div>
+<div class="card"><h2>Perfiles de cargo del mercado</h2><p class="sub" id="subPerfiles"></p><span class="chip" data-f="perfil-mercado"></span><div id="gPerfiles"></div></div>
+<div class="card"><h2>Top 10 de lo que me falta aprender</h2><p class="sub" id="subTop"></p><span class="chip" data-f="perfil-mercado"></span><div id="gTop"></div>
+<div class="leyenda"><span><i style="background:var(--orange)"></i>Lo pide el perfil elegido</span><span><i style="background:var(--muted)"></i>No lo pide</span></div></div>
+</div>
 </section>
-<footer>Tablero hecho a mano con SVG, sin librerías. Los datos salen del registro privado del sistema y se recalculan en cada actualización.</footer>
+
+<section class="panel" id="p-calidad" role="tabpanel" aria-labelledby="t-calidad" hidden>
+<div class="kpis" id="kpisCalidad"></div>
+<div class="grid">
+<div class="card"><h2>Veredicto del auditor</h2><p class="sub" id="subVer"></p><span class="chip" data-f="plat"></span><div id="gVer"></div></div>
+<div class="card"><h2>Ajuste: Alfil frente al auditor</h2><p class="sub" id="subAju"></p><span class="chip" data-f="plat"></span><div id="gAju"></div></div>
+<div class="card"><h2>Palabras clave arriba del CV</h2><p class="sub" id="subPal"></p><span class="chip" data-f="plat"></span><div id="gPal"></div></div>
+<div class="card"><h2>Errores de los agentes por pieza</h2><p class="sub" id="subErr"></p><span class="chip" data-f="agentes"></span><div id="gErr"></div></div>
+<div class="card"><h2>Errores por gravedad</h2><p class="sub">Grave: llegó al PDF · Medio: lo atrapó la verificación · Leve: estilo</p><span class="chip" data-f="agentes"></span><div id="gGrav"></div></div>
+<div class="card"><h2>Nota de los agentes por batería</h2><p class="sub">De 1 a 10; un dato inventado limita la nota a 5</p><span class="chip" data-f="agentes"></span><div id="gNotas"></div>
+<div class="leyenda"><span><i style="background:var(--blue)"></i>Alfil (califica)</span><span><i style="background:var(--red)"></i>Torre (verifica)</span></div></div>
+<div class="card"><h2>Salud de los agentes</h2><p class="sub">Revisión automática al cerrar cada tanda</p><span class="chip" data-f="agentes"></span><ul class="lista" id="lSalud"></ul></div>
+<div class="card"><h2>Pendientes al cierre</h2><p class="sub">Lo que el sistema pide correr cuando termino de enviar o validar</p><span class="chip" data-f="agentes"></span><ul class="lista" id="lDisp"></ul></div>
+</div>
+</section>
+
+<section class="panel" id="p-detalle" role="tabpanel" aria-labelledby="t-detalle" hidden>
+<div class="filtros"><label>Estado <select id="fEstado"></select></label><label>Buscar <input id="fTexto" type="search" placeholder="Empresa o cargo"></label></div>
+<div class="grid">
+<div class="card ancho"><h2>Postulaciones</h2><p class="sub" id="subPost"></p><span class="chip" data-f="plat"></span><div class="tabla" id="tPost"></div></div>
+<div class="card ancho"><h2>Auditorías</h2><p class="sub" id="subAud"></p><span class="chip" data-f="plat"></span><div class="tabla" id="tAud"></div></div>
+<div class="card ancho"><h2>Últimos errores de los agentes</h2><p class="sub">Del registro de mejora continua</p><span class="chip" data-f="agentes"></span><div class="tabla" id="tErr"></div></div>
+<div class="card ancho"><h2>Corridas de salud</h2><p class="sub">Las más recientes primero</p><span class="chip" data-f="agentes"></span><div class="tabla" id="tSalud"></div></div>
+</div>
+</section>
+<footer id="pie">Tablero hecho a mano con SVG, sin librerías. Los datos salen del registro privado del sistema y se recalculan en cada actualización.</footer>
 </main>
-<script id="datos" type="application/json">{"corte": "2026-12-29", "kpis": {"ofertas": 2999, "calificadas": 477, "cv": 81, "postulaciones": 82, "entrevistas": 3, "errores": 94}, "semanas": {"etiquetas": ["16 nov", "23 nov", "30 nov", "7 dic", "14 dic", "21 dic"], "por_plataforma": {"LinkedIn": [0, 4, 184, 1223, 727, 433], "Computrabajo": [0, 0, 0, 6, 38, 95], "elempleo": [0, 0, 0, 1, 61, 43], "Magneto": [0, 0, 0, 1, 21, 21], "Get on Board": [0, 0, 0, 0, 29, 12], "Torre": [1, 0, 0, 0, 6, 28], "Otros": [8, 2, 2, 4, 38, 10]}}, "embudo": {"LinkedIn": {"revisadas": 2571, "calificadas": 363, "postulaciones": 33, "entrevistas": 1}, "Computrabajo": {"revisadas": 139, "calificadas": 34, "postulaciones": 9, "entrevistas": 0}, "elempleo": {"revisadas": 105, "calificadas": 37, "postulaciones": 17, "entrevistas": 2}, "Magneto": {"revisadas": 43, "calificadas": 11, "postulaciones": 6, "entrevistas": 0}, "Get on Board": {"revisadas": 41, "calificadas": 6, "postulaciones": 1, "entrevistas": 0}, "Torre": {"revisadas": 35, "calificadas": 9, "postulaciones": 2, "entrevistas": 0}, "Otros": {"revisadas": 65, "calificadas": 17, "postulaciones": 14, "entrevistas": 0}}, "perfiles": [{"nombre": "AI Engineer de LLM", "ofertas": 80, "habilidades": [{"nombre": "RAG", "pct": 79, "yo": "falta"}, {"nombre": "Frameworks de agentes", "pct": 69, "yo": "falta"}, {"nombre": "Despliegue de IA en producción", "pct": 68, "yo": "falta"}, {"nombre": "Evaluación y pruebas de sistemas de IA", "pct": 68, "yo": "parcial"}, {"nombre": "Python avanzado", "pct": 68, "yo": "parcial"}, {"nombre": "Observabilidad y monitoreo", "pct": 64, "yo": "falta"}, {"nombre": "Prompt engineering y LLMs", "pct": 61, "yo": "parcial"}, {"nombre": "APIs REST y webhooks", "pct": 61, "yo": "parcial"}]}, {"nombre": "Automatización e integración", "ofertas": 58, "habilidades": [{"nombre": "APIs REST y webhooks", "pct": 59, "yo": "parcial"}, {"nombre": "Automatización de procesos", "pct": 45, "yo": "tengo"}, {"nombre": "IDEs agénticos", "pct": 41, "yo": "tengo"}, {"nombre": "Sistemas multiagente", "pct": 38, "yo": "tengo"}, {"nombre": "Python avanzado", "pct": 36, "yo": "parcial"}]}, {"nombre": "IA aplicada e implementación", "ofertas": 53, "habilidades": [{"nombre": "Prompt engineering y LLMs", "pct": 100, "yo": "parcial"}, {"nombre": "APIs REST y webhooks", "pct": 66, "yo": "parcial"}, {"nombre": "Python avanzado", "pct": 42, "yo": "parcial"}, {"nombre": "Automatización de procesos", "pct": 40, "yo": "tengo"}]}, {"nombre": "ML y datos", "ofertas": 41, "habilidades": [{"nombre": "Python avanzado", "pct": 83, "yo": "parcial"}, {"nombre": "Nube", "pct": 80, "yo": "parcial"}, {"nombre": "Machine learning clásico", "pct": 80, "yo": "falta"}, {"nombre": "Despliegue de IA en producción", "pct": 63, "yo": "falta"}, {"nombre": "MLOps", "pct": 44, "yo": "falta"}, {"nombre": "Prompt engineering y LLMs", "pct": 39, "yo": "parcial"}, {"nombre": "Docker", "pct": 37, "yo": "falta"}]}, {"nombre": "QA y pruebas", "ofertas": 20, "habilidades": [{"nombre": "Pruebas E2E", "pct": 85, "yo": "tengo"}, {"nombre": "CI/CD", "pct": 80, "yo": "tengo"}, {"nombre": "Pruebas de APIs", "pct": 70, "yo": "tengo"}, {"nombre": "Pruebas funcionales", "pct": 60, "yo": "tengo"}, {"nombre": "Jira y gestión de pruebas", "pct": 55, "yo": "parcial"}, {"nombre": "SQL y bases NoSQL", "pct": 55, "yo": "tengo"}, {"nombre": "Evaluación y pruebas de sistemas de IA", "pct": 50, "yo": "parcial"}, {"nombre": "Pruebas de performance", "pct": 45, "yo": "falta"}]}], "errores": {"por_pieza": [["Alfil y su rúbrica", 25], ["Caballo", 21], ["Fischer", 18], ["Agentes de apoyo", 11], ["Torre", 8], ["Peón", 7], ["Herramientas", 4]], "por_gravedad": [["Graves", 7], ["Medios", 46], ["Leves", 41]]}, "baterias": {"etiquetas": ["v1", "v2", "v3", "v4"], "alfil": [3.9, 4.9, 6.1, 7.3], "torre": [5.0, 7.8, 7.9, 5.0], "variacion": [7, 11.8, 3.5, 4.3]}, "top_brechas": [["Despliegue de IA en producción", 48.3], ["Observabilidad y monitoreo", 39.0], ["RAG", 38.7], ["Function calling / APIs de LLMs", 34.4], ["Frameworks de agentes", 29.6], ["Prompt engineering", 27.7], ["APIs REST / Webhooks", 26.4], ["Machine learning clásico", 22.9], ["Docker", 22.5], ["Nube", 22.5]]}</script>
+<script id="datos" type="application/json">{"corte": "2026-12-30", "kpis": {"ofertas": 3189, "calificadas": 496, "cv": 83, "postulaciones": 85, "entrevistas": 3, "errores": 107}, "semanas": {"etiquetas": ["16 nov", "23 nov", "30 nov", "7 dic", "14 dic", "21 dic"], "por_plataforma": {"LinkedIn": [0, 4, 184, 1224, 727, 433], "Computrabajo": [0, 0, 0, 6, 38, 95], "elempleo": [0, 0, 0, 1, 61, 43], "Magneto": [0, 0, 0, 1, 21, 22], "Otros": [9, 2, 2, 3, 73, 50]}}, "semana_en_curso": {"desde": "28 de diciembre", "ofertas": 190}, "sin_fecha": 0, "embudo": {"LinkedIn": {"revisadas": 2685, "calificadas": 372, "cv": 38, "postulaciones": 37, "entrevistas": 1, "auditadas": 35}, "Computrabajo": {"revisadas": 165, "calificadas": 37, "cv": 7, "postulaciones": 10, "entrevistas": 0, "auditadas": 7}, "elempleo": {"revisadas": 129, "calificadas": 41, "cv": 13, "postulaciones": 17, "entrevistas": 2, "auditadas": 12}, "Magneto": {"revisadas": 50, "calificadas": 12, "cv": 5, "postulaciones": 6, "entrevistas": 0, "auditadas": 5}, "Otros": {"revisadas": 160, "calificadas": 34, "cv": 20, "postulaciones": 15, "entrevistas": 0, "auditadas": 7}}, "perfiles": [{"nombre": "AI Engineer de LLM", "ofertas": 80, "habilidades": [{"nombre": "RAG", "pct": 79, "yo": "falta"}, {"nombre": "Frameworks de agentes", "pct": 69, "yo": "falta"}, {"nombre": "Despliegue de IA en producción", "pct": 68, "yo": "falta"}, {"nombre": "Evaluación y pruebas de sistemas de IA", "pct": 68, "yo": "parcial"}, {"nombre": "Python avanzado", "pct": 68, "yo": "parcial"}, {"nombre": "Observabilidad y monitoreo", "pct": 64, "yo": "falta"}, {"nombre": "Prompt engineering y LLMs", "pct": 61, "yo": "parcial"}, {"nombre": "APIs REST y webhooks", "pct": 61, "yo": "parcial"}]}, {"nombre": "Automatización e integración", "ofertas": 58, "habilidades": [{"nombre": "APIs REST y webhooks", "pct": 59, "yo": "parcial"}, {"nombre": "Automatización de procesos", "pct": 45, "yo": "tengo"}, {"nombre": "IDEs agénticos", "pct": 41, "yo": "tengo"}, {"nombre": "Sistemas multiagente", "pct": 38, "yo": "tengo"}, {"nombre": "Python avanzado", "pct": 36, "yo": "parcial"}]}, {"nombre": "IA aplicada e implementación", "ofertas": 53, "habilidades": [{"nombre": "Prompt engineering y LLMs", "pct": 100, "yo": "parcial"}, {"nombre": "APIs REST y webhooks", "pct": 66, "yo": "parcial"}, {"nombre": "Python avanzado", "pct": 42, "yo": "parcial"}, {"nombre": "Automatización de procesos", "pct": 40, "yo": "tengo"}]}, {"nombre": "ML y datos", "ofertas": 41, "habilidades": [{"nombre": "Python avanzado", "pct": 83, "yo": "parcial"}, {"nombre": "Nube", "pct": 80, "yo": "parcial"}, {"nombre": "Machine learning clásico", "pct": 80, "yo": "falta"}, {"nombre": "Despliegue de IA en producción", "pct": 63, "yo": "falta"}, {"nombre": "MLOps", "pct": 44, "yo": "falta"}, {"nombre": "Prompt engineering y LLMs", "pct": 39, "yo": "parcial"}, {"nombre": "Docker", "pct": 37, "yo": "falta"}]}, {"nombre": "QA y pruebas", "ofertas": 20, "habilidades": [{"nombre": "Pruebas E2E", "pct": 85, "yo": "tengo"}, {"nombre": "CI/CD", "pct": 80, "yo": "tengo"}, {"nombre": "Pruebas de APIs", "pct": 70, "yo": "tengo"}, {"nombre": "Pruebas funcionales", "pct": 60, "yo": "tengo"}, {"nombre": "Jira y gestión de pruebas", "pct": 55, "yo": "parcial"}, {"nombre": "SQL y bases NoSQL", "pct": 55, "yo": "tengo"}, {"nombre": "Evaluación y pruebas de sistemas de IA", "pct": 50, "yo": "parcial"}, {"nombre": "Pruebas de performance", "pct": 45, "yo": "falta"}]}], "errores": {"por_pieza": [["Caballo", 26], ["Alfil y su rúbrica", 25], ["Fischer", 22], ["Agentes de apoyo", 14], ["Torre", 9], ["Peón", 6], ["Herramientas", 4], ["Dama", 1]], "por_gravedad": [["Graves", 9], ["Medios", 53], ["Leves", 45]]}, "baterias": {"etiquetas": ["v1", "v2", "v3", "v4"], "alfil": [3.9, 4.9, 6.1, 7.3], "torre": [5.0, 7.8, 7.9, 5.0], "variacion": [7, 11.8, 3.5, 4.3]}, "top_brechas": [["Despliegue de IA en producción", 48.5], ["RAG", 38.3], ["Observabilidad y monitoreo", 37.9], ["Function calling / APIs de LLMs", 33.4], ["Frameworks de agentes", 29.4], ["Prompt engineering", 27.3], ["APIs REST / Webhooks", 26.1], ["Machine learning clásico", 23.9], ["Nube", 22.3], ["Docker", 22.3]], "brechas_n": 398, "calidad": {"auditoria": {"LinkedIn": {"OK": 16, "Mejorable": 16, "Problema": 2, "No auditable": 1, "n_ajuste": 34, "suma_auditor": 2413, "suma_registro": 2402, "suma_dif": 405, "n_pal": 34, "suma_pal": 181, "inventado": 1, "p0": 0, "p1": 0, "p2": 1, "p3": 1, "p4": 5, "p5": 10, "p6": 13, "p7": 4, "p8": 0}, "Otros": {"OK": 1, "Mejorable": 5, "Problema": 0, "No auditable": 1, "n_ajuste": 5, "suma_auditor": 341, "suma_registro": 361, "suma_dif": 64, "n_pal": 6, "suma_pal": 28, "inventado": 0, "p0": 0, "p1": 0, "p2": 0, "p3": 0, "p4": 3, "p5": 2, "p6": 1, "p7": 0, "p8": 0}, "Magneto": {"OK": 3, "Mejorable": 2, "Problema": 0, "No auditable": 0, "n_ajuste": 5, "suma_auditor": 342, "suma_registro": 295, "suma_dif": 69, "n_pal": 5, "suma_pal": 25, "inventado": 0, "p0": 0, "p1": 0, "p2": 0, "p3": 1, "p4": 1, "p5": 0, "p6": 3, "p7": 0, "p8": 0}, "Computrabajo": {"OK": 3, "Mejorable": 4, "Problema": 0, "No auditable": 0, "n_ajuste": 7, "suma_auditor": 592, "suma_registro": 505, "suma_dif": 87, "n_pal": 7, "suma_pal": 37, "inventado": 0, "p0": 0, "p1": 0, "p2": 0, "p3": 0, "p4": 2, "p5": 2, "p6": 2, "p7": 1, "p8": 0}, "elempleo": {"OK": 6, "Mejorable": 6, "Problema": 0, "No auditable": 0, "n_ajuste": 12, "suma_auditor": 810, "suma_registro": 780, "suma_dif": 122, "n_pal": 12, "suma_pal": 64, "inventado": 0, "p0": 0, "p1": 0, "p2": 0, "p3": 1, "p4": 1, "p5": 4, "p6": 5, "p7": 1, "p8": 0}}, "salud": {"corridas": 18, "ok": 3, "con_alertas": 15, "avisos_fuertes": 0, "alertas_ultima": 2, "ultima": "2026-12-30"}, "evals": {"casos": 7, "corridas": 0, "linea_base": "2026-12-14"}, "disparadores": {"auditar": false, "por_auditar": 0, "evals": true, "cambios_evals": 7}}}</script>
 <script>
 const D=JSON.parse(document.getElementById('datos').textContent);
 const NS='http://www.w3.org/2000/svg';
-const fmt=n=>n.toLocaleString('es-CO');
-const C={blue:'#7aa2f7',purple:'#bb9af7',cyan:'#7dcfff',green:'#9ece6a',yellow:'#e0af68',red:'#f7768e',grid:'#292e42',fg:'#a9b1d6'};
+const fmt=n=>Number(n).toLocaleString('es-CO');
+const C={blue:'#7aa2f7',purple:'#bb9af7',cyan:'#7dcfff',green:'#9ece6a',yellow:'#e0af68',red:'#f7768e',orange:'#ff9e64',muted:'#565f89',grid:'#292e42'};
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
 function svg(w,h){return el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'})}
 function put(id,s){const c=document.getElementById(id);c.innerHTML='';c.appendChild(s)}
-function barrasV(id,etq,vals,color){const W=420,H=230,L=44,B=30,T=14,max=Math.max(...vals,1)*1.12,s=svg(W,H),bw=(W-L-10)/vals.length;
+const fecha=f=>f?new Date(f.slice(0,10)+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}):'—';
+function pct(a,b){return b?Math.round(100*a/b)+' %':'—'}
+function paso(m){const p=Math.pow(10,Math.floor(Math.log10(m))),r=m/p;return (r<=1?1:r<=2?2:r<=5?5:10)*p}
+function barrasV(id,etq,vals,color){const W=420,H=230,L=44,B=30,T=14,max=Math.max(1,paso(Math.max(...vals,1)*1.08/4))*4,s=svg(W,H),bw=(W-L-10)/Math.max(vals.length,1);
  for(let i=0;i<=4;i++){const y=T+(H-T-B)*i/4;s.appendChild(el('line',{x1:L,x2:W-6,y1:y,y2:y,stroke:C.grid}));s.appendChild(el('text',{x:L-6,y:y+4,'text-anchor':'end'},fmt(Math.round(max*(1-i/4)))))}
  vals.forEach((v,i)=>{const h=(H-T-B)*v/max,x=L+i*bw+bw*0.18,y=H-B-h;const r=el('rect',{x,y,width:bw*0.64,height:Math.max(h,0),rx:4,fill:color});r.appendChild(el('title',{},`${etq[i]}: ${fmt(v)}`));s.appendChild(r);
   s.appendChild(el('text',{x:x+bw*0.32,y:y-4,'text-anchor':'middle'},fmt(v)));s.appendChild(el('text',{x:x+bw*0.32,y:H-10,'text-anchor':'middle'},etq[i]))});put(id,s)}
-function barrasH(id,items,colorFn,suf){const W=420,rowH=28,L=170,H=items.length*rowH+8,max=Math.max(...items.map(x=>x[1]),1),s=svg(W,H);
- items.forEach((it,i)=>{const y=6+i*rowH,w=(W-L-46)*it[1]/max;s.appendChild(el('text',{x:L-8,y:y+16,'text-anchor':'end'},it[0]));
-  const r=el('rect',{x:L,y:y+4,width:Math.max(w,2),height:16,rx:4,fill:colorFn(it,i)});r.appendChild(el('title',{},`${it[0]}: ${it[1]}${suf||''}`));s.appendChild(r);
-  s.appendChild(el('text',{x:L+w+6,y:y+16},String(it[1]).replace('.',',')+(suf||'')))});put(id,s)}
-function lineas(id){const b=D.baterias,W=420,H=220,L=34,B=28,T=14,s=svg(W,H),n=b.etiquetas.length,X=i=>L+20+(W-L-50)*i/(n-1),Y=v=>T+(H-T-B)*(1-v/10);
+function barrasH(id,items,colorFn,suf){const W=440,rowH=28,corto=t=>t.length>32?t.slice(0,31)+'…':t,etq=it=>it[3]!==undefined?String(it[3]):String(it[1]).replace('.',',')+(suf||'');
+ const L=Math.min(230,Math.max(90,...items.map(it=>corto(it[0]).length*6.4+14))),R=Math.max(40,...items.map(it=>etq(it).length*6.6+10)),H=Math.max(items.length,1)*rowH+8,max=Math.max(...items.map(x=>x[1]),1),s=svg(W,H);
+ items.forEach((it,i)=>{const y=6+i*rowH,w=(W-L-R)*it[1]/max;const t=el('text',{x:L-8,y:y+16,'text-anchor':'end'},corto(it[0]));t.appendChild(el('title',{},it[0]));s.appendChild(t);
+  const r=el('rect',{x:L,y:y+4,width:Math.max(w,2),height:16,rx:4,fill:colorFn(it,i)});r.appendChild(el('title',{},`${it[0]}: ${etq(it)}`));s.appendChild(r);
+  s.appendChild(el('text',{x:L+Math.max(w,2)+6,y:y+16},etq(it)))});put(id,s)}
+function lineas(id){const b=D.baterias,W=420,H=220,L=34,B=28,T=14,s=svg(W,H),n=b.etiquetas.length,X=i=>L+20+(W-L-50)*i/Math.max(n-1,1),Y=v=>T+(H-T-B)*(1-v/10);
  for(let v=0;v<=10;v+=2.5){s.appendChild(el('line',{x1:L,x2:W-6,y1:Y(v),y2:Y(v),stroke:C.grid}));s.appendChild(el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v))}
  [['alfil',C.blue],['torre',C.red]].forEach(([k,c])=>{s.appendChild(el('polyline',{points:b[k].map((v,i)=>`${X(i)},${Y(v)}`).join(' '),fill:'none',stroke:c,'stroke-width':2.5}));
   b[k].forEach((v,i)=>{const p=el('circle',{cx:X(i),cy:Y(v),r:4.5,fill:c});p.appendChild(el('title',{},`${k} ${b.etiquetas[i]}: ${v}`));s.appendChild(p)})});
  b.etiquetas.forEach((e,i)=>s.appendChild(el('text',{x:X(i),y:H-8,'text-anchor':'middle'},e)));put(id,s)}
+function lista(id,items){const u=document.getElementById(id);u.innerHTML='';items.forEach(([a,b,cls])=>{const li=document.createElement('li');const s1=document.createElement('span');s1.textContent=a;const s2=document.createElement('b');s2.textContent=b;if(cls)s2.className=cls;li.append(s1,s2);u.appendChild(li)})}
+function tabla(id,cols,filas){const c=document.getElementById(id);c.innerHTML='';const t=document.createElement('table');const h=t.createTHead().insertRow();cols.forEach(x=>{const th=document.createElement('th');th.textContent=x;h.appendChild(th)});const b=t.createTBody();filas.forEach(f=>{const r=b.insertRow();f.forEach(v=>{r.insertCell().textContent=v===null||v===undefined?'':v})});if(!filas.length){const r=b.insertRow();const td=r.insertCell();td.colSpan=cols.length;td.textContent='Nada con este filtro.'}c.appendChild(t)}
+const clave=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,6);
+
 const plats=['Todas',...Object.keys(D.embudo)];
 const fP=document.getElementById('fPlat'),fPe=document.getElementById('fPerfil');
 plats.forEach(p=>fP.appendChild(new Option(p,p)));D.perfiles.forEach((p,i)=>fPe.appendChild(new Option(p.nombre,i)));
 document.getElementById('corte').textContent=new Date(D.corte+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
-function sumaPlat(p){if(p!=='Todas')return {sem:D.semanas.por_plataforma[p],emb:D.embudo[p]};const sem=D.semanas.etiquetas.map((_,i)=>Object.values(D.semanas.por_plataforma).reduce((a,v)=>a+v[i],0));
- const emb={revisadas:0,calificadas:0,postulaciones:0,entrevistas:0};Object.values(D.embudo).forEach(e=>{for(const k in emb)emb[k]+=e[k]});return {sem,emb}}
-function kpis(e){const k=D.kpis,todas=fP.value==='Todas',items=[[fmt(e.revisadas),'Ofertas revisadas'],[fmt(e.calificadas),'Calificadas por Alfil'],[fmt(e.postulaciones),'Postulaciones'],[fmt(e.entrevistas),'Entrevistas'],[todas?fmt(k.cv):'—','CV adaptados'],[fmt(k.errores),'Errores corregidos']];
- const c=document.getElementById('kpis');c.innerHTML='';items.forEach(([v,t])=>{const d=document.createElement('div');d.className='kpi';d.innerHTML=`<b>${v}</b><span>${t}</span>`;c.appendChild(d)})}
-function pintar(){const p=fP.value,{sem,emb}=sumaPlat(p);kpis(emb);
- document.getElementById('subSem').textContent=(p==='Todas'?'Todas las plataformas':p)+' · semana que empieza';
- barrasV('gSem',D.semanas.etiquetas,sem,C.blue);
- document.getElementById('subEmb').textContent='Postulaciones y entrevistas sobre las ofertas de '+(p==='Todas'?'todas las plataformas':p);
- barrasH('gEmb',[['Revisadas',emb.revisadas],['Calificadas',emb.calificadas],['Postulaciones',emb.postulaciones],['Entrevistas',emb.entrevistas]],(it,i)=>[C.blue,C.purple,C.cyan,C.green][i]);
+if(!D.detalle)document.getElementById('intro').append(' Solo totales: sin nombres de empresas ni datos personales.');
+else{document.getElementById('t-detalle').hidden=false;document.getElementById('pie').textContent='Versión privada: incluye empresas y el detalle de cada postulación. No se publica.'}
+
+const sumar=(objs,campos)=>{const r={};campos.forEach(k=>r[k]=0);objs.forEach(o=>campos.forEach(k=>r[k]+=o[k]||0));return r};
+const CAMPOS_EMB=['revisadas','calificadas','cv','postulaciones','entrevistas','auditadas'];
+function embudo(p){return p==='Todas'?sumar(Object.values(D.embudo),CAMPOS_EMB):D.embudo[p]}
+function semanas(p){return p==='Todas'?D.semanas.etiquetas.map((_,i)=>Object.values(D.semanas.por_plataforma).reduce((a,v)=>a+v[i],0)):D.semanas.por_plataforma[p]}
+const CAMPOS_AUD=['OK','Mejorable','Problema','No auditable','n_ajuste','suma_auditor','suma_registro','suma_dif','n_pal','suma_pal','p0','p1','p2','p3','p4','p5','p6','p7','p8','inventado'];
+function auditoria(p){return p==='Todas'?sumar(Object.values(D.calidad.auditoria),CAMPOS_AUD):(D.calidad.auditoria[p]||sumar([],CAMPOS_AUD))}
+function kpis(id,items){const c=document.getElementById(id);c.innerHTML='';items.forEach(([v,t])=>{const d=document.createElement('div');d.className='kpi';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=v;d.querySelector('span').textContent=t;c.appendChild(d)})}
+
+function chips(){const p=fP.value,pf=D.perfiles[fPe.value].nombre,lugar=p==='Todas'?'todas las plataformas':p;
+ document.querySelectorAll('.chip').forEach(ch=>{const f=ch.dataset.f;ch.classList.remove('fijo');
+  if(f==='plat')ch.textContent='Filtro: '+lugar;
+  else if(f==='perfil')ch.textContent='Filtro: perfil '+pf;
+  else if(f==='perfil-mercado'){ch.textContent='Filtro: perfil '+pf+(p==='Todas'?'':' · no se separa por plataforma: son las ofertas de IA analizadas');if(p!=='Todas')ch.classList.add('fijo')}
+  else{ch.textContent=p==='Todas'?'Mide a los agentes en todas las plataformas':'No cambia con la plataforma: mide a los agentes, no a las ofertas';if(p!=='Todas')ch.classList.add('fijo')}})}
+
+function pintarOfertas(){const p=fP.value,e=embudo(p),lugar=p==='Todas'?'todas las plataformas':p;
+ kpis('kpisOfertas',[[fmt(e.revisadas),'Ofertas revisadas'],[fmt(e.calificadas),'Calificadas por Alfil'],[fmt(e.cv),'CV adaptados'],[fmt(e.postulaciones),'Postulaciones'],[fmt(e.entrevistas),'Entrevistas'],[fmt(e.auditadas),'Postulaciones auditadas']]);
+ const sc=D.semana_en_curso;document.getElementById('subSem').textContent='Semana que empieza · la semana del '+sc.desde+' va en curso y no se muestra';
+ barrasV('gSem',D.semanas.etiquetas,semanas(p),C.blue);
+ document.getElementById('subEmb').textContent='Cada paso con su % sobre el anterior';
+ barrasH('gEmb',[['Revisadas',e.revisadas,0,fmt(e.revisadas)],['Calificadas',e.calificadas,0,fmt(e.calificadas)+' · '+pct(e.calificadas,e.revisadas)],['Postulaciones',e.postulaciones,0,fmt(e.postulaciones)+' · '+pct(e.postulaciones,e.calificadas)],['Entrevistas',e.entrevistas,0,fmt(e.entrevistas)+' · '+pct(e.entrevistas,e.postulaciones)]],(it,i)=>[C.blue,C.purple,C.cyan,C.green][i]);
  const pf=D.perfiles[fPe.value];document.getElementById('subPerf').textContent=`${pf.nombre}: ${pf.ofertas} ofertas · % que pide cada habilidad`;
- barrasH('gPerf',pf.habilidades.map(h=>[h.nombre,h.pct,h.yo]),it=>({tengo:C.green,parcial:C.yellow,falta:C.red})[it[2]],' %')}
-fP.onchange=pintar;fPe.onchange=pintar;pintar();
-barrasH('gPerfiles',D.perfiles.map(p=>[p.nombre,p.ofertas]),()=>C.purple);
-barrasH('gTop',D.top_brechas,()=>C.orange||'#ff9e64',' %');
-lineas('gNotas');
-barrasH('gErr',D.errores.por_pieza,()=>C.cyan);
-barrasH('gGrav',D.errores.por_gravedad,(it,i)=>[C.red,C.yellow,C.green][i]);
+ barrasH('gPerf',pf.habilidades.map(h=>[h.nombre,h.pct,h.yo]),it=>({tengo:C.green,parcial:C.yellow,falta:C.red})[it[2]],' %');
+ const tot=D.perfiles.reduce((a,x)=>a+x.ofertas,0);document.getElementById('subPerfiles').textContent=`Ofertas agrupadas por habilidades con k-means (${fmt(tot)} ofertas); resaltado: el perfil elegido`;
+ barrasH('gPerfiles',D.perfiles.map((x,i)=>[x.nombre,x.ofertas,i,fmt(x.ofertas)+' · '+pct(x.ofertas,tot)]),it=>it[2]==fPe.value?C.purple:C.muted);
+ const pide=new Set(pf.habilidades.map(h=>clave(h.nombre)));
+ document.getElementById('subTop').textContent=`% de prioridad según ${fmt(D.brechas_n)} ofertas de IA analizadas; en naranja, lo que pide el perfil ${pf.nombre}`;
+ barrasH('gTop',D.top_brechas.map(t=>[t[0],t[1],pide.has(clave(t[0]))]),it=>it[2]?C.orange:C.muted,' %')}
+
+function pintarCalidad(){const p=fP.value,a=auditoria(p),e=embudo(p),q=D.calidad,auditadas=a.OK+a.Mejorable+a.Problema;
+ kpis('kpisCalidad',[[fmt(e.auditadas),'Postulaciones auditadas'],[pct(a.OK,auditadas),'Con veredicto OK'],[a.n_ajuste?(Math.round(10*a.suma_dif/a.n_ajuste)/10).toString().replace('.',',')+' pts':'—','Diferencia media Alfil–auditor'],[a.n_pal?(Math.round(10*a.suma_pal/a.n_pal)/10).toString().replace('.',',')+' de 8':'—','Palabras clave arriba'],[fmt(D.kpis.errores),'Errores registrados'],[fmt(q.salud.corridas),'Revisiones de salud']]);
+ document.getElementById('subVer').textContent=`${fmt(e.auditadas)} de ${fmt(e.postulaciones)} postulaciones auditadas por Karpov`;
+ barrasH('gVer',[['OK',a.OK],['Mejorable',a.Mejorable],['Problema',a.Problema],['No auditable',a['No auditable']]].map(x=>[x[0],x[1],0,fmt(x[1])+' · '+pct(x[1],e.auditadas)]),(it,i)=>[C.green,C.yellow,C.red,C.muted][i]);
+ document.getElementById('subAju').textContent=a.n_ajuste?`Promedio en ${fmt(a.n_ajuste)} auditorías con los dos puntajes`:'Sin auditorías con los dos puntajes';
+ barrasH('gAju',a.n_ajuste?[['Alfil (antes de postular)',Math.round(a.suma_registro/a.n_ajuste),0,Math.round(a.suma_registro/a.n_ajuste)+' %'],['Auditor (después)',Math.round(a.suma_auditor/a.n_ajuste),0,Math.round(a.suma_auditor/a.n_ajuste)+' %']]:[],(it,i)=>[C.blue,C.purple][i]);
+ document.getElementById('subPal').textContent=a.n_pal?`De las 8 palabras clave de la oferta, cuántas van en la parte de arriba (${fmt(a.n_pal)} CV)`:'Sin auditorías';
+ barrasV('gPal',['0','1','2','3','4','5','6','7','8'],[0,1,2,3,4,5,6,7,8].map(i=>a['p'+i]),C.cyan);
+ document.getElementById('subErr').textContent=`${fmt(D.kpis.errores)} registrados con su corrección`;
+ barrasH('gErr',D.errores.por_pieza,()=>C.cyan);
+ barrasH('gGrav',D.errores.por_gravedad,(it,i)=>[C.red,C.yellow,C.green][i]);
+ lineas('gNotas');
+ const s=q.salud;lista('lSalud',[['Revisiones anotadas',fmt(s.corridas)],['Sin alertas',fmt(s.ok)],['Con alertas',fmt(s.con_alertas)],['Avisos fuertes (6 fallas seguidas o más del 40 %)',fmt(s.avisos_fuertes)],['Alertas en la última revisión',fmt(s.alertas_ultima)],['Última revisión',fecha(s.ultima)]]);
+ const d=q.disparadores;lista('lDisp',[['Auditar: postulaciones por auditar',fmt(d.por_auditar)+(d.auditar?' · toca':' · al día'),d.auditar?'pend':'ok'],['Evals: cambios en los agentes desde la última corrida',fmt(d.cambios_evals)+(d.evals?' · toca':' · al día'),d.evals?'pend':'ok'],['Evals: casos congelados',fmt(q.evals.casos)],['Evals: corridas guardadas',fmt(q.evals.corridas)+' · línea base del '+fecha(q.evals.linea_base)]])}
+
+function pintarDetalle(){if(!D.detalle)return;const p=fP.value,es=document.getElementById('fEstado').value,tx=document.getElementById('fTexto').value.toLowerCase();
+ const okP=r=>p==='Todas'||r.plataforma===p, okT=r=>!tx||(r.empresa+' '+r.cargo).toLowerCase().includes(tx);
+ const post=D.detalle.postulaciones.filter(r=>okP(r)&&okT(r)&&(es==='Todos'||r.estado===es));
+ document.getElementById('subPost').textContent=`${fmt(post.length)} de ${fmt(D.detalle.postulaciones.length)}`;
+ tabla('tPost',['Fecha','Empresa','Cargo','Plataforma','Estado','Respuesta','Ajuste','Auditoría'],post.map(r=>[r.fecha,r.empresa,r.cargo,r.plataforma,r.estado,r.respuesta,r.ajuste,r.auditoria]));
+ const aud=D.detalle.auditorias.filter(r=>okP(r)&&okT(r));
+ document.getElementById('subAud').textContent=`${fmt(aud.length)} de ${fmt(D.detalle.auditorias.length)} · el ajuste de Alfil es el del registro`;
+ tabla('tAud',['Empresa','Cargo','Plataforma','Alfil','Auditor','Palabras','Veredicto','Hallazgo'],aud.map(r=>[r.empresa,r.cargo,r.plataforma,r.ajuste_registro,r.ajuste_auditor,r.palabras,r.veredicto,r.hallazgo]));
+ tabla('tErr',['#','Fecha','Pieza','Gravedad','Error'],D.detalle.errores.map(r=>[r.n,r.fecha,r.pieza,r.gravedad,r.error]));
+ tabla('tSalud',['Fecha','Resultado'],D.detalle.salud.map(r=>[r.fecha,r.resultado]))}
+
+if(D.detalle){const fe=document.getElementById('fEstado');['Todos',...new Set(D.detalle.postulaciones.map(r=>r.estado))].forEach(x=>fe.appendChild(new Option(x,x)));fe.onchange=pintarDetalle;document.getElementById('fTexto').oninput=pintarDetalle}
+function pintar(){chips();pintarOfertas();pintarCalidad();pintarDetalle()}
+fP.onchange=pintar;fPe.onchange=pintar;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function abrir(id){tabs.forEach(t=>{const sel=t.id===id;t.setAttribute('aria-selected',sel);document.getElementById(t.getAttribute('aria-controls')).hidden=!sel});history.replaceState(null,'','#'+id.slice(2))}
+tabs.forEach(t=>t.onclick=()=>abrir(t.id));
+const h=location.hash.slice(1);if(h&&document.getElementById('t-'+h)&&!document.getElementById('t-'+h).hidden)abrir('t-'+h);
+pintar();
 </script>
 </body>
 </html>

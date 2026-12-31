@@ -2,18 +2,18 @@
 
 [← Volver al README](../README.md)
 
-Cifras reales del sistema privado, con corte al **29 de diciembre de 2026**. Salen solo como totales: ningún nombre de empresa, enlace ni dato personal. Se recalculan desde el registro de ofertas y el registro de errores en cada actualización de esta vitrina.
+Cifras reales del sistema privado, con corte al **30 de diciembre de 2026**. Salen solo como totales: ningún nombre de empresa, enlace ni dato personal. Se recalculan desde el registro de ofertas y el registro de errores en cada actualización de esta vitrina.
 
 ## Lo que lleva hasta hoy
 
 | Cifra | Valor |
 |---|---|
-| Ofertas revisadas | 2.999 |
-| Calificadas por Alfil con la rúbrica | 477 |
-| CV adaptados, uno por oferta | 81 |
-| Postulaciones | 82 |
+| Ofertas revisadas | 3.189 |
+| Calificadas por Alfil con la rúbrica | 496 |
+| CV adaptados, uno por oferta | 83 |
+| Postulaciones | 85 |
 | Entrevistas | 3 |
-| Errores de los agentes registrados con su corrección | 94 |
+| Errores de los agentes registrados con su corrección | 107 |
 | Ofertas analizadas para la memoria de brechas | 375 |
 
 ## Ofertas revisadas por semana
@@ -26,10 +26,10 @@ xychart-beta
     title "Ofertas revisadas por semana (semana que empieza)"
     x-axis ["16 nov", "23 nov", "30 nov", "7 dic", "14 dic", "21 dic"]
     y-axis "Ofertas" 0 --> 1300
-    bar [9, 6, 186, 1235, 920, 642]
+    bar [9, 6, 186, 1235, 920, 643]
 ```
 
-<sub>La semana del 28 de diciembre va en curso (1 oferta al corte) y no se muestra.</sub>
+<sub>La semana del 28 de diciembre va en curso (190 ofertas al corte) y no se muestra.</sub>
 
 ## De la oferta a la entrevista
 
@@ -40,18 +40,33 @@ Casi todas las ofertas se descartan sin gastar una calificación completa: por i
 xychart-beta
     title "Embudo de ofertas"
     x-axis ["Revisadas", "Calificadas", "Postulaciones", "Entrevistas"]
-    y-axis "Ofertas" 0 --> 3000
-    bar [2999, 477, 82, 3]
+    y-axis "Ofertas" 0 --> 3500
+    bar [3189, 496, 85, 3]
 ```
 
 | Paso | Ofertas | Del paso anterior |
 |---|---|---|
-| Revisadas | 2.999 | — |
-| Calificadas por Alfil | 477 | 16 % |
-| Postulaciones | 82 | 17 % |
+| Revisadas | 3.189 | — |
+| Calificadas por Alfil | 496 | 16 % |
+| Postulaciones | 85 | 17 % |
 | Entrevistas | 3 | 4 % |
 
 <sub>El embudo es aproximado: algunas postulaciones entraron por portales que solo envían el perfil, sin pasar por la calificación completa.</sub>
+
+<!-- calidad:inicio -->
+## Calidad de los agentes
+
+Lo que el auditor encontró al revisar las postulaciones ya enviadas, y las revisiones automáticas de salud. También está en la pestaña Calidad del [tablero](https://jefferdaniel-dev.github.io/cv-con-agentes/tablero/#calidad).
+
+| Cifra | Valor |
+|---|---|
+| Postulaciones auditadas por Karpov | 66 de 85 |
+| Veredicto OK · Mejorable · Problema · No auditable | 29 · 33 · 2 · 2 |
+| Diferencia media entre Alfil y el auditor | 11,9 puntos (en 63 auditorías) |
+| Palabras clave de la oferta arriba del CV | 5,2 de 8 en promedio |
+| Revisiones de salud anotadas | 18 (3 sin alertas) |
+| Casos congelados de los evals | 7 (corridas guardadas: 0) |
+<!-- calidad:fin -->
 
 ## Errores de los agentes
 
@@ -59,19 +74,19 @@ Cada error queda en el registro con su gravedad: **grave** si llegó a mí o al 
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'pie1':'#f7768e','pie2':'#e0af68','pie3':'#9ece6a','pieTextColor':'#1a1b26','pieSectionTextColor':'#1a1b26','pieTitleTextColor':'#c0caf5','pieLegendTextColor':'#c0caf5','fontFamily':'Segoe UI, Helvetica, Arial'}}}%%
-pie title 94 errores por gravedad
-    "Graves" : 7
-    "Medios" : 46
-    "Leves" : 41
+pie title 107 errores por gravedad
+    "Graves" : 9
+    "Medios" : 53
+    "Leves" : 45
 ```
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#24283b','primaryTextColor':'#c0caf5','primaryBorderColor':'#7aa2f7','lineColor':'#7dcfff','fontFamily':'Segoe UI, Helvetica, Arial','xyChart':{'plotColorPalette':'#7dcfff'}}}}%%
 xychart-beta horizontal
     title "Errores por pieza"
-    x-axis ["Alfil y su rúbrica", "Caballo", "Fischer", "Agentes de apoyo", "Torre", "Peón", "Herramientas"]
+    x-axis ["Caballo", "Alfil y su rúbrica", "Fischer", "Agentes de apoyo", "Torre", "Peón", "Herramientas", "Dama"]
     y-axis "Errores" 0 --> 30
-    bar [25, 21, 18, 11, 8, 7, 4]
+    bar [26, 25, 22, 14, 9, 6, 4, 1]
 ```
 
 <sub>Agrupados por la pieza que nombra cada registro. "Agentes de apoyo" son subagentes generales que leen correos y páginas; "Herramientas" son los scripts y hooks.</sub>

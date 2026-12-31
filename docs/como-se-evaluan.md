@@ -31,7 +31,7 @@ Ningún agente cambia sin un error anotado, y el cambio solo se acepta si la reg
 | Cobertura arriba | Cuánto de lo que pide la oferta, y el CV puede respaldar, aparece en titular, perfil, herramientas y competencias | Misma medida y umbral que los evals |
 | Verificación en dos niveles | Torre separa un hecho cambiado de un simple matiz y cita la línea literal de los dos archivos; Fischer no acepta un "pasa" sin ver el diff y el PDF | Nació de errores reales de Torre |
 | Auditor independiente | Karpov audita postulaciones enviadas con otro modelo y otra rúbrica, sin ver el puntaje de Alfil; si su ajuste difiere más de 15 puntos, se anota como error | Listo; todavía sin auditorías reales |
-| Registro de errores | Cada error con su agente, gravedad, quién lo detectó, la corrección y si reapareció | 94 errores: 7 graves, 46 medios y 41 leves |
+| Registro de errores | Cada error con su agente, gravedad, quién lo detectó, la corrección y si reapareció | 107 errores: 9 graves, 53 medios y 45 leves |
 | Reglas de mejora | Todo error se anota; un agente solo cambia con la corrección fechada; un error que sale 2 veces obliga a cambiar; después se corre la regresión; revisión cada 5 ofertas y cada mes | Escritas y aplicadas |
 | Pruebas A/B | La versión estable y la nueva corren las mismas ofertas y se comparan tiempo y calidad | 3 comparaciones; en una tanda de 4 ofertas la espera bajó de unos 9 minutos a menos de 3, con la misma calidad de CV |
 | Alertas de salud | Hooks registran cuándo empieza y termina cada agente; un script avisa si uno tarda el doble, no termina o falla más de lo normal | Corre al cerrar cada tanda |

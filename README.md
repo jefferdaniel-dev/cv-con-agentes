@@ -21,7 +21,7 @@
 
 <img src="docs/readme/demo.gif" alt="Simulación en tres partes: revisar ofertas, salud de los agentes y evaluación con notas por agente; al final, las cifras reales" width="100%">
 
-<sub>Las tres primeras pantallas son una simulación con datos ficticios que sigue el orden real de <code>/revisar-ofertas</code>, <code>salud.py</code> y <code>/evals</code>. La última muestra las cifras reales al 29 de diciembre de 2026.</sub>
+<sub>Las tres primeras pantallas son una simulación con datos ficticios que sigue el orden real de <code>/revisar-ofertas</code>, <code>salud.py</code> y <code>/evals</code>. La última muestra las cifras reales al 30 de diciembre de 2026.</sub>
 
 ## 🎯 El problema
 
@@ -131,7 +131,7 @@ La mitad del sistema no hace CV: mide a los agentes que los hacen.
 
 ### Lo que lleva hasta hoy
 
-Al 29 de diciembre de 2026: **2.999 ofertas revisadas**, 477 calificadas por Alfil, **81 CV adaptados** y **94 errores de los agentes registrados con su corrección**. El detalle, con gráficos, está en [docs/estadisticas.md](docs/estadisticas.md) y en el [tablero interactivo](https://jefferdaniel-dev.github.io/cv-con-agentes/tablero/), con filtros por plataforma y por perfil y el ciclo completo en [docs/como-se-evaluan.md](docs/como-se-evaluan.md).
+Al 30 de diciembre de 2026: **3.189 ofertas revisadas**, 496 calificadas por Alfil, **83 CV adaptados** y **107 errores de los agentes registrados con su corrección**. El detalle, con gráficos, está en [docs/estadisticas.md](docs/estadisticas.md) y en el [tablero interactivo](https://jefferdaniel-dev.github.io/cv-con-agentes/tablero/), con filtros por plataforma y por perfil y el ciclo completo en [docs/como-se-evaluan.md](docs/como-se-evaluan.md).
 
 ## 🤖 Retos con la IA
 
@@ -152,7 +152,7 @@ Diseñé el sistema y dirigí a la IA: definí los roles, las reglas, los permis
 - [x] Registro único de ofertas, postulación asistida y auditor independiente
 - [x] Mapa de habilidades del mercado con machine learning
 - [ ] Guardar la primera corrida completa de los evals del CV
-- [ ] Primeras auditorías de postulaciones reales con Karpov
+- [x] Primeras auditorías de postulaciones reales con Karpov
 - [ ] GIF del flujo con una oferta inventada
 - [ ] Evaluador de ofertas con RAG, desplegado como API
 
